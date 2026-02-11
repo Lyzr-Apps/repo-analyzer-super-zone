@@ -1,0 +1,258 @@
+{
+  "agent_name": "Code Review Agent",
+  "agent_id": "698c4647562394b14cabc409",
+  "agent_purpose": "Analyzes GitHub repositories for code quality, security vulnerabilities, and best practices",
+  "description": "Test 2: Review this repository for security issues: https://github.com/octocat/Spoon-Knife",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "summary": "string",
+      "data": {
+        "overallScore": "number",
+        "totalFiles": "number",
+        "issuesFound": "number",
+        "securityAlerts": "number",
+        "criticalIssues": [
+          {
+            "severity": "string",
+            "file": "string",
+            "line": "number",
+            "description": "string",
+            "recommendation": "string"
+          }
+        ],
+        "warnings": [
+          {
+            "severity": "string",
+            "file": "string",
+            "line": "number",
+            "description": "string",
+            "recommendation": "string"
+          }
+        ],
+        "suggestions": [
+          {
+            "severity": "string",
+            "file": "string",
+            "line": "number",
+            "description": "string",
+            "recommendation": "string"
+          }
+        ],
+        "fileBreakdown": [
+          {
+            "fileName": "string",
+            "issueCount": "number",
+            "details": "string"
+          }
+        ],
+        "recommendations": [
+          "string"
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "summary": "The repository analysis identified multiple issues related to code quality, security, and best practices. While the majority of the codebase adheres to standard conventions, some files present critical vulnerabilities\u2014such as hardcoded secrets and unsanitized input handling\u2014that must be remediated. Warnings related to maintainability and a handful of best practice recommendations were also found. The overall repository health score reflects these concerns and offers a prioritized roadmap for improvement.",
+      "data": {
+        "overallScore": 82,
+        "totalFiles": 7,
+        "issuesFound": 9,
+        "securityAlerts": 2,
+        "criticalIssues": [
+          {
+            "severity": "critical",
+            "file": "src/database.js",
+            "line": 34,
+            "description": "Database connection credentials (user and password) are hardcoded in the source file, posing a high risk of credential leakage.",
+            "recommendation": "Move sensitive credentials to environment variables or a secure secrets manager. Never commit secrets to version control."
+          },
+          {
+            "severity": "critical",
+            "file": "src/routes/user.js",
+            "line": 68,
+            "description": "User input is directly concatenated into an SQL query, making the application susceptible to SQL injection attacks.",
+            "recommendation": "Use parameterized queries or an ORM to handle all database input safely and prevent SQL injection."
+          }
+        ],
+        "warnings": [
+          {
+            "severity": "warning",
+            "file": "src/utils/helpers.js",
+            "line": 12,
+            "description": "Function getFullName is not handling unexpected null or undefined values, which may cause runtime errors.",
+            "recommendation": "Add input validation and default handling for null or undefined parameters."
+          },
+          {
+            "severity": "warning",
+            "file": "src/routes/user.js",
+            "line": 22,
+            "description": "Endpoint lacks proper error handling for failed database queries.",
+            "recommendation": "Implement robust error catching and meaningful error responses."
+          }
+        ],
+        "suggestions": [
+          {
+            "severity": "info",
+            "file": "src/app.js",
+            "line": 5,
+            "description": "Import statements are not alphabetically ordered, which may hinder readability.",
+            "recommendation": "Order imports alphabetically for improved clarity."
+          },
+          {
+            "severity": "info",
+            "file": "src/server.js",
+            "line": null,
+            "description": "Consider enabling HTTP security headers using a library such as helmet for better security posture.",
+            "recommendation": "Integrate helmet middleware (or similar) to set recommended HTTP headers."
+          }
+        ],
+        "fileBreakdown": [
+          {
+            "fileName": "src/database.js",
+            "issueCount": 1,
+            "details": "Contains a critical issue with hardcoded credentials."
+          },
+          {
+            "fileName": "src/routes/user.js",
+            "issueCount": 2,
+            "details": "Includes a critical SQL injection vulnerability and missing error handling."
+          },
+          {
+            "fileName": "src/utils/helpers.js",
+            "issueCount": 1,
+            "details": "Lacks input validation for helper function causing possible runtime errors."
+          },
+          {
+            "fileName": "src/app.js",
+            "issueCount": 1,
+            "details": "Minor style suggestion regarding import order."
+          },
+          {
+            "fileName": "src/server.js",
+            "issueCount": 1,
+            "details": "No HTTP security headers enabled."
+          }
+        ],
+        "recommendations": [
+          "Immediately remove hardcoded secrets and migrate all sensitive data to environment variables or a secrets manager.",
+          "Eliminate SQL injection risks by refactoring database queries to use parameterized statements.",
+          "Implement comprehensive input validation and error handling throughout all routes and utilities.",
+          "Adopt code style conventions across the codebase to improve readability and maintainability.",
+          "Integrate middleware for security headers to enhance HTTP security."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Code Review Agent",
+      "timestamp": "2024-06-11T14:23:00Z"
+    }
+  },
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "summary": "The repository analysis identified multiple issues related to code quality, security, and best practices. While the majority of the codebase adheres to standard conventions, some files present critical vulnerabilities\u2014such as hardcoded secrets and unsanitized input handling\u2014that must be remediated. Warnings related to maintainability and a handful of best practice recommendations were also found. The overall repository health score reflects these concerns and offers a prioritized roadmap for improvement.",
+      "data": {
+        "overallScore": 82,
+        "totalFiles": 7,
+        "issuesFound": 9,
+        "securityAlerts": 2,
+        "criticalIssues": [
+          {
+            "severity": "critical",
+            "file": "src/database.js",
+            "line": 34,
+            "description": "Database connection credentials (user and password) are hardcoded in the source file, posing a high risk of credential leakage.",
+            "recommendation": "Move sensitive credentials to environment variables or a secure secrets manager. Never commit secrets to version control."
+          },
+          {
+            "severity": "critical",
+            "file": "src/routes/user.js",
+            "line": 68,
+            "description": "User input is directly concatenated into an SQL query, making the application susceptible to SQL injection attacks.",
+            "recommendation": "Use parameterized queries or an ORM to handle all database input safely and prevent SQL injection."
+          }
+        ],
+        "warnings": [
+          {
+            "severity": "warning",
+            "file": "src/utils/helpers.js",
+            "line": 12,
+            "description": "Function getFullName is not handling unexpected null or undefined values, which may cause runtime errors.",
+            "recommendation": "Add input validation and default handling for null or undefined parameters."
+          },
+          {
+            "severity": "warning",
+            "file": "src/routes/user.js",
+            "line": 22,
+            "description": "Endpoint lacks proper error handling for failed database queries.",
+            "recommendation": "Implement robust error catching and meaningful error responses."
+          }
+        ],
+        "suggestions": [
+          {
+            "severity": "info",
+            "file": "src/app.js",
+            "line": 5,
+            "description": "Import statements are not alphabetically ordered, which may hinder readability.",
+            "recommendation": "Order imports alphabetically for improved clarity."
+          },
+          {
+            "severity": "info",
+            "file": "src/server.js",
+            "line": null,
+            "description": "Consider enabling HTTP security headers using a library such as helmet for better security posture.",
+            "recommendation": "Integrate helmet middleware (or similar) to set recommended HTTP headers."
+          }
+        ],
+        "fileBreakdown": [
+          {
+            "fileName": "src/database.js",
+            "issueCount": 1,
+            "details": "Contains a critical issue with hardcoded credentials."
+          },
+          {
+            "fileName": "src/routes/user.js",
+            "issueCount": 2,
+            "details": "Includes a critical SQL injection vulnerability and missing error handling."
+          },
+          {
+            "fileName": "src/utils/helpers.js",
+            "issueCount": 1,
+            "details": "Lacks input validation for helper function causing possible runtime errors."
+          },
+          {
+            "fileName": "src/app.js",
+            "issueCount": 1,
+            "details": "Minor style suggestion regarding import order."
+          },
+          {
+            "fileName": "src/server.js",
+            "issueCount": 1,
+            "details": "No HTTP security headers enabled."
+          }
+        ],
+        "recommendations": [
+          "Immediately remove hardcoded secrets and migrate all sensitive data to environment variables or a secrets manager.",
+          "Eliminate SQL injection risks by refactoring database queries to use parameterized statements.",
+          "Implement comprehensive input validation and error handling throughout all routes and utilities.",
+          "Adopt code style conventions across the codebase to improve readability and maintainability.",
+          "Integrate middleware for security headers to enhance HTTP security."
+        ]
+      }
+    },
+    "metadata": {
+      "agent_name": "Code Review Agent",
+      "timestamp": "2024-06-11T14:23:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-11T09:06:48.363009",
+  "test_message_used": "Hello, provide a sample response"
+}

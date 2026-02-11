@@ -1,0 +1,59 @@
+{
+  "workflow_name": "CodeReview AI",
+  "workflow_type": "single_agent",
+  "agents": [
+    {
+      "agent_id": "698c4647562394b14cabc409",
+      "agent_name": "Code Review Agent",
+      "agent_type": "single",
+      "description": "Analyzes GitHub repository code for quality issues, security vulnerabilities, best practices violations, and provides actionable recommendations with severity ratings",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "github",
+          "tool_source": "composio",
+          "action_names": ["GITHUB_GET_A_REPOSITORY", "GITHUB_LIST_REPOSITORY_CONTENTS"]
+        }
+      ],
+      "response_schema_file": "response_schemas/code_review_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [],
+  "schedules": [],
+  "workflow_nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Repository URL Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "code_review_agent",
+      "type": "Agent",
+      "label": "Code Review Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698c4647562394b14cabc409"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Analysis Report",
+      "nodeCategory": "end"
+    }
+  ],
+  "workflow_edges": [
+    {
+      "source": "input_node",
+      "target": "code_review_agent"
+    },
+    {
+      "source": "code_review_agent",
+      "target": "output_node"
+    }
+  ],
+  "created_at": "2026-02-11T00:00:00Z",
+  "status": "complete"
+}
